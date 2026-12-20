@@ -21,6 +21,9 @@ A library for icons
 ```
 pnpm add react-icons
 ```
+```
+npm install lucide-react
+```
 
 # React + TypeScript + Vite
 
