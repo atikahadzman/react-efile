@@ -59,7 +59,17 @@ const Transaction = () => {
                                     </td>
                                     <td className="p-3">{item.fileDateTaken}</td>
                                     <td className="p-3">{item.fileDateReturn}</td>
-                                    <td className="p-3">{item.fileTransStatus}</td>
+                                    <td className="p-3">
+                                        <div className={`inline-block w-fit rounded-md px-2 py-1 text-white font-semibold whitespace-nowrap ${
+                                            item.fileTransStatus === "Dipulangkan"
+                                                ? "bg-green-500"
+                                                : item.fileTransStatus === "Belum Dipulangkan"
+                                                ? "bg-red-500"
+                                                : "bg-gray-500"
+                                            }`}>
+                                            {item.fileTransStatus || "Unknown"}
+                                        </div>
+                                    </td>
                                     <td className="px-6 py-5">
                                         <button className="text-black hover:text-slate-700">
                                             <MoreHorizontal size={20} />
