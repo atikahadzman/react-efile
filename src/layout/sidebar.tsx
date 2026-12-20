@@ -109,7 +109,8 @@ export default function Sidebar({ collapsed }: SidebarProps) {
                             w-full flex items-center justify-center gap-2
                             px-3 py-2 rounded-lg
                             text-sm font-medium
-                            hover:text-[#000b1b]
+                            text-[#000b1b]
+                            hover:text-[#8d949e]
                             transition-colors
                         "
                     >
