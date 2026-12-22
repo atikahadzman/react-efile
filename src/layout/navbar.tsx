@@ -23,7 +23,7 @@ export default function Navbar({
     const username: string = user.username ? user.username.charAt(0).toUpperCase() + user.username.slice(1) : "";
 
     return (
-        <header className="h-16 bg-white border-b border-[#E5E5E5] flex items-center justify-between px-4 md:px-6 shrink-0">
+        <header className="h-16 bg-white border-b border-[#E5E5E5] flex items-center justify-between px-4 md:px-6 shrink-0 font-poppins">
             <div className="flex items-center gap-4">
                 <button
                     onClick={onToggleSidebar}

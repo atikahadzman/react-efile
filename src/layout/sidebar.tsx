@@ -44,7 +44,7 @@ export default function Sidebar({ collapsed }: SidebarProps) {
         <aside
             className={`
                 h-full flex flex-col
-                border-r border-[#E5E5E5]
+                border-r border-[#E5E5E5] font-poppins
                 transition-all duration-200 ease-in-out
                 overflow-hidden shrink-0
                 ${collapsed ? "w-0 md:w-16" : "w-56"}
