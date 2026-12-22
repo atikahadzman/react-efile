@@ -1,15 +1,49 @@
+import { useState } from "react";
+import type { Transaction as TransactionType } from "../../types/transaction";
 import useTransactions from "../../hooks/useTransaction";
+import SuccessAlert from "../../component/alert/success";
+import ErrorAlert from "../../component/alert/error";
+import TransactionForm from "../../component/forms/transaction";
 import {
-    MoreHorizontal,
+    SquarePen,
+    Trash
 } from "lucide-react";
 
 const Transaction = () => {
+    const [selectedTransactionId, setSelectedTransactionId] = useState(0);
+    const [selectedTransactionRecord, setSelectedTransactionRecord] =
+        useState<TransactionType | null>(null);
+    const [showModal, setShowModal] = useState(false);
+    const [successMessage, setSuccess] = useState("");
+    const [errorMessage, setError] = useState("");
+
     const {
         transactions,
         loading,
-        // error,
-        refetch
+        error,
+        refetch,
+        deleteTransactionById,
     } = useTransactions();
+
+    const handleDelete = async (transID: number) => {
+        const confirmed = window.confirm("Are you sure you want to delete this transaction?");
+        if (!confirmed) return;
+
+        try {
+            const deleteTransaction = await deleteTransactionById(transID);
+
+            if (deleteTransaction) {
+                setSuccess("Transaction successfully remove.");
+                setSelectedTransactionId(0);
+            }
+        } catch {
+            console.error("Failed to remove:", error);
+            setError("Remove transaction record failed");
+        };
+
+        // reset to 0
+        setSelectedTransactionId(0);
+    };
 
     if (loading) {
         return <div className="p-6">Loading transactions...</div>;
@@ -17,6 +51,15 @@ const Transaction = () => {
 
     return (
         <section className="rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden">
+
+            {errorMessage && (
+                <ErrorAlert message={errorMessage}/>
+            )}
+            
+            {successMessage && (
+                <SuccessAlert message={successMessage}/>
+            )}
+
             <div className="flex items-center justify-between p-6">
                 <div>
                     <h3 className="text-lg text-slate-700 font-bold">
@@ -71,9 +114,22 @@ const Transaction = () => {
                                         </div>
                                     </td>
                                     <td className="px-6 py-5">
-                                        <button className="text-black hover:text-slate-700">
-                                            <MoreHorizontal size={20} />
-                                        </button>
+                                        <div className="flex items-center gap-4">
+                                            <button
+                                                onClick={() => {
+                                                    setSelectedTransactionId(item.transID);
+                                                    setSelectedTransactionRecord(item);
+                                                    setShowModal(true);
+                                                }}
+                                            >
+                                                <SquarePen size={20}/>
+                                            </button>
+                                            <button
+                                                onClick={() => handleDelete(item.transID)}
+                                            >
+                                                <Trash size={20} />
+                                            </button>
+                                        </div>
                                     </td>
                                 </tr>
                             ))
@@ -81,7 +137,7 @@ const Transaction = () => {
                             <tr>
                                 <td
                                     colSpan={5}
-                                    className="p-6 text-center text-gray-400"
+                                    className="p-6 text-center text-slate-700"
                                 >
                                     No transactions found
                                 </td>
@@ -89,6 +145,19 @@ const Transaction = () => {
                         )}
                     </tbody>
                 </table>
+
+                {showModal && selectedTransactionRecord && (
+                    <TransactionForm
+                        modalTitle="Update transaction details"
+                        id={selectedTransactionId}
+                        transaction={selectedTransactionRecord}
+                        onClose={() => {
+                            setShowModal(false);
+                            setSelectedTransactionRecord(null);
+                            } 
+                        } 
+                    />
+                )}
             </div>
         </section>
     );

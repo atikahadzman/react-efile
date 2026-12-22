@@ -1,10 +1,11 @@
 import axios from "axios";
-import type { TransactionResponse } from "../types/transaction";
+import api, { getToken } from "../api/axios";
+import type { Transaction, TransactionResponse } from "../types/transaction";
+
+const token = getToken();
 
 export const getTransactions = async (): Promise<TransactionResponse> => {
-    const token = localStorage.getItem("access_token");
-
-    const response = await axios.get<TransactionResponse>(
+    const response = await api.get<TransactionResponse>(
         import.meta.env.VITE_BASE_URL + "/transaction",
         {
             headers: {
@@ -15,4 +16,45 @@ export const getTransactions = async (): Promise<TransactionResponse> => {
     );
     
     return response.data;
+};
+
+export const updateTransaction = async (
+    transID: number,
+    data: Partial<Transaction>
+): Promise<Transaction> => {
+    try {
+        const response = await api.put<Transaction>(
+            `${import.meta.env.VITE_BASE_URL}/transaction/${transID}`,
+            data,
+            {
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+            }
+        );
+        return response.data;
+    } catch(error) {
+        if (axios.isAxiosError(error)) {
+            console.error("Status:", error.response?.status);
+            console.error("Validation errors:", error.response?.data);
+            console.error("Response headers:", error.response?.headers);
+        }
+
+        throw error;
+    }
+};
+
+export const deleteTransaction = async (
+    transID: number
+): Promise<void> => {
+    await api.delete(
+        `${import.meta.env.VITE_BASE_URL}/transaction/${transID}`,
+        {
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
+        }
+    );
 };
