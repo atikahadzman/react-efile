@@ -33,7 +33,7 @@ export default function Login() {
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
                             required
-                            className="w-full px-4 py-2.5 border border-gray-700/60 rounded-xl text-sm text-gray-500 placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 pr-12 transition-all"
+                            className="w-full px-4 py-2.5 border border-gray-700/60 rounded-xl text-sm text-slate-700 placeholder-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 pr-12 transition-all"
                         />
                     </div>
 
