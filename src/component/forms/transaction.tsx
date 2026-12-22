@@ -144,7 +144,7 @@ export default function TransactionForm({
                         name="fileTransStatus"
                         value={fileTransStatus}
                         onChange={(e) => setFileTransStatus(e.target.value)}
-                        className="w-full px-3 py-2 block mb-2 border text-slate-700 text-center rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-3 py-2 block mb-2 border border-[#E5E5E5] text-slate-700 text-center rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                         required
                     >
                         <option className="bg-white text-slate-700" value="">Select status</option>
@@ -159,7 +159,7 @@ export default function TransactionForm({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 py-2.5 border border-gray-700/60 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-50 transition"
+                            className="flex-1 py-2.5 border border-[#E5E5E5] text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-50 transition"
                         >
                             Cancel
                         </button>

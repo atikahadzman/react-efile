@@ -116,6 +116,9 @@ const Transaction = () => {
                                     <td className="px-6 py-5">
                                         <div className="flex items-center gap-4">
                                             <button
+                                                type="button" 
+                                                className="text-gray-600 transition-colors hover:text-gray-300"
+                                                aria-label="Edit"
                                                 onClick={() => {
                                                     setSelectedTransactionId(item.transID);
                                                     setSelectedTransactionRecord(item);
@@ -124,7 +127,10 @@ const Transaction = () => {
                                             >
                                                 <SquarePen size={20}/>
                                             </button>
-                                            <button
+                                            <button 
+                                                type="button" 
+                                                className="text-gray-600 transition-colors hover:text-red-500"
+                                                aria-label="Delete"
                                                 onClick={() => handleDelete(item.transID)}
                                             >
                                                 <Trash size={20} />

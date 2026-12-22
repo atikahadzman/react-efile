@@ -33,7 +33,7 @@ export default function Login() {
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
                             required
-                            className="w-full px-4 py-2.5 border border-gray-700/60 rounded-xl text-sm text-slate-700 placeholder-gray-500 
+                            className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-xl text-sm text-slate-700 placeholder-gray-500 
                             focus:outline-none focus:ring-1 pr-12 transition-all 
                             autofill:[-webkit-text-fill-color:#334155] autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)]"
                         />
@@ -51,7 +51,7 @@ export default function Login() {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             required
-                            className="w-full px-4 py-2.5 border border-gray-700/60 rounded-xl text-sm text-slate-700 placeholder-gray-500 
+                            className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-xl text-sm text-slate-700 placeholder-gray-500 
                             focus:outline-none focus:ring-1 pr-12 transition-all 
                             autofill:[-webkit-text-fill-color:#334155] autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)]"
                         />

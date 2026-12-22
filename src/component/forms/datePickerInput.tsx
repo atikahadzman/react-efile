@@ -50,7 +50,7 @@ export default function DatePickerInput({ label, value, onChange }: FormProps) {
                     ref={dateInputRef}
                     type="text"
                     placeholder="mm/dd/yyyy"
-                    className="w-full pe-10 border border-gray-700/60 rounded-lg px-3 py-2 text-slate-700"
+                    className="w-full pe-10 border border-[#E5E5E5] rounded-lg px-3 py-2 text-slate-700"
                 />
 
                 <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-700">
