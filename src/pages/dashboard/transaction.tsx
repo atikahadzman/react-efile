@@ -60,7 +60,7 @@ const Transaction = () => {
                 <SuccessAlert message={successMessage}/>
             )}
 
-            <div className="flex items-center justify-between p-6">
+            <div className="flex items-center justify-between p-6 font-poppins">
                 <div>
                     <h3 className="text-lg text-slate-700 font-bold">
                         Recent Transactions
@@ -68,14 +68,14 @@ const Transaction = () => {
                 </div>
                 <button
                     onClick={refetch}
-                    className="text-sm font-medium text-blue-600 hover:text-blue-800"
+                    className="text-lg font-medium text-blue-600 hover:text-blue-800"
                 >
                     Retry
                 </button>
             </div>
 
             <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
+                <table className="w-full text-left text-sm font-poppins">
                     <thead className="bg-slate-50 uppercase text-slate-700">
                     <tr>
                         <th className="px-6 py-4">File Title/Number</th>
@@ -94,11 +94,9 @@ const Transaction = () => {
                                 >
                                     <td className="p-3">
                                         {item.fileName} 
-                                        <p>
-                                            <span className="text-sm text-slate-700"> 
-                                                ({item.fileNo}) 
-                                            </span>
-                                        </p>
+                                        <span className="text-sm text-slate-700"> 
+                                            ({item.fileNo}) 
+                                        </span>
                                     </td>
                                     <td className="p-3">{item.fileDateTaken}</td>
                                     <td className="p-3">{item.fileDateReturn}</td>
