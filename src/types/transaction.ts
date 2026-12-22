@@ -7,8 +7,8 @@ export interface Transaction {
     levelid : number;
     fileNo: string;
     fileName: string;
-    fileDateTaken: number;
-    fileDateReturn: number;
+    fileDateTaken?: string | null;
+    fileDateReturn?: string | null;
     fileTransStatus: string;
     subid: number;
 }
