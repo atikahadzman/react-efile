@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import {
     HiOutlineHome,
     HiLogout,
-    HiDocumentDuplicate
+    HiDocumentDuplicate,
+    HiViewGrid,
 } from "react-icons/hi";
 
 interface SidebarProps {
@@ -30,6 +31,12 @@ const navItems: NavItem[] = [
         to: "/files",
         label: "Files",
         icon: <HiDocumentDuplicate size={20} />,
+    },
+    {
+        id: "category",
+        to: "/category",
+        label: "Category",
+        icon: <HiViewGrid size={20} />,
     }
 ];
 
