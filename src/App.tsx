@@ -5,6 +5,7 @@ import Login from "./pages/login";
 import Dashboard from "./pages/dashboard";
 import Files from "./pages/files";
 import NotFound from "./pages/error/notfound.tsx";
+import Category from "./pages/categories";
 import './App.css'
 
 function App() {
@@ -21,6 +22,10 @@ function App() {
                 <Route
                     path="/files"
                     element={<Files />}
+                />
+                <Route
+                    path="/category"
+                    element={<Category />}
                 />
             </Route>
             {/* Catch-all route for undefined paths */}
