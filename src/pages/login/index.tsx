@@ -16,7 +16,7 @@ export default function Login() {
         <div className="login-container">
             <div className="login-card">
                 <div className="login-header font-poppins">
-                    <h1>PTJM Machang</h1>
+                    <h1>e-File Management System</h1>
                     <p>Login to access your account</p>
                 </div>
 
