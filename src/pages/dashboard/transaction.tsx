@@ -5,9 +5,9 @@ import SuccessAlert from "../../component/alert/success";
 import ErrorAlert from "../../component/alert/error";
 import TransactionForm from "../../component/forms/transaction";
 import {
-    SquarePen,
-    Trash
-} from "lucide-react";
+    HiOutlinePencilAlt,
+    HiOutlineTrash
+} from "react-icons/hi";
 
 const Transaction = () => {
     const [selectedTransactionId, setSelectedTransactionId] = useState(0);
@@ -123,7 +123,7 @@ const Transaction = () => {
                                                     setShowModal(true);
                                                 }}
                                             >
-                                                <SquarePen size={20}/>
+                                                <HiOutlinePencilAlt size={20}/>
                                             </button>
                                             <button 
                                                 type="button" 
@@ -131,7 +131,7 @@ const Transaction = () => {
                                                 aria-label="Delete"
                                                 onClick={() => handleDelete(item.transID)}
                                             >
-                                                <Trash size={20} />
+                                                <HiOutlineTrash size={20}/>
                                             </button>
                                         </div>
                                     </td>
