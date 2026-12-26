@@ -1,11 +1,11 @@
 export interface Transaction {
-    staffName: string;
     transID: number;
-    staffId: string;
-    categoryID: string;
+    staffId: number;
+    staffName: string;
+    categoryId: number;
     cabinetid : number;
     levelid : number;
-    fileNo: string;
+    fileId: number;
     fileName: string;
     fileDateTaken?: string | null;
     fileDateReturn?: string | null;
