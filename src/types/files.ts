@@ -1,9 +1,10 @@
 export interface Files {
+    fileId: number;
     fileNo: string;
     fileName: string;
     fileDateIn: string;
-    categoryID: string;
-    categoryName: string;
+    categoryId: number;
+    categoryCode: string;
     cabinetid: number;
     cabinetNo: string;
     levelid: number;
