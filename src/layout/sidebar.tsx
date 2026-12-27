@@ -44,7 +44,8 @@ export default function Sidebar({ collapsed }: SidebarProps) {
     const navigate = useNavigate();
     const handleLogout = async () => {
         localStorage.removeItem('access_token');
-        navigate("/login");
+        localStorage.removeItem('expires_in');
+        navigate("/login", { replace: true });
     };
 
     return (

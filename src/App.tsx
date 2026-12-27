@@ -7,8 +7,11 @@ import Files from "./pages/files";
 import NotFound from "./pages/error/notfound.tsx";
 import Category from "./pages/categories";
 import './App.css'
+import { useTokenExpiry } from "./hooks/useTokenExpiry";
 
 function App() {
+    useTokenExpiry();
+    
     return (
         // <BrowserRouter>
         <Routes>

@@ -26,6 +26,12 @@ export function useAuth() {
                 data.access_token
             );
 
+            const expires_in = Date.now() + data.expires_in * 1000;
+            localStorage.setItem(
+                "expires_in", 
+                String(expires_in)
+            );
+
             localStorage.setItem(
                 "user",
                 JSON.stringify({
@@ -39,6 +45,7 @@ export function useAuth() {
 
             const token = localStorage.getItem('access_token');
             console.log('token: ' + token);
+            console.log('expires_in: ' + expires_in);
 
             navigate("/dashboard");
         } catch (err: unknown) {
