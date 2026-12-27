@@ -55,7 +55,6 @@ const Table = () => {
             {errorMessage && (
                 <ErrorAlert message={errorMessage}/>
             )}
-            
             {successMessage && (
                 <SuccessAlert message={successMessage}/>
             )}
@@ -75,10 +74,11 @@ const Table = () => {
             </div>
 
             <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm font-poppins">
+                <table className="w-full text-left text-md font-poppins">
                     <thead className="bg-slate-50 uppercase text-slate-700">
                     <tr>
-                        <th className="px-6 py-4">File Title/Number</th>
+                        <th className="px-6 py-4">File Number</th>
+                        <th className="px-6 py-4">Title</th>
                         <th className="px-6 py-4">Date Taken</th>
                         <th className="px-6 py-4">Date Return</th>
                         <th className="px-6 py-4">Status</th>
@@ -92,12 +92,8 @@ const Table = () => {
                                     key={item.transID}
                                     className="border-b hover:bg-gray-50"
                                 >
-                                    <td className="p-3">
-                                        {item.fileName} 
-                                        <span className="text-sm text-slate-700"> 
-                                            ({item.fileNo}) 
-                                        </span>
-                                    </td>
+                                    <td className="p-3">{item.fileNo}</td>
+                                    <td className="p-3">{item.fileName}</td>
                                     <td className="p-3">{item.fileDateTaken}</td>
                                     <td className="p-3">{item.fileDateReturn}</td>
                                     <td className="p-3">

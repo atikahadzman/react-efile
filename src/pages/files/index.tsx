@@ -19,6 +19,8 @@ function Files() {
             return <p>{error}</p>;
         }
 
+        console.log('pagination: ' + JSON.stringify(pagination))
+
     return (
         <>
             <h1 className="text-lg font-bold">
@@ -31,7 +33,6 @@ function Files() {
                         List of Files
                     </h3>
                     <button
-                        onClick={() => refetch(1)}
                         className="text-sm font-medium text-blue-600 hover:text-blue-800"
                     >
                         Retry

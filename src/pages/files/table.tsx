@@ -7,11 +7,13 @@ interface TableProps {
 }
 
 const Table = ({ files }: TableProps) => {
+    const index = 1;
     return (
         <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-left text-md font-poppins">
                 <thead className="bg-slate-50 uppercase text-slate-700">
                     <tr>
+                        <th className="px-6 py-4">Number</th>
                         <th className="px-6 py-4">File Number</th>
                         <th className="px-6 py-4">Title</th>
                         <th className="px-6 py-4">Location</th>
@@ -23,15 +25,16 @@ const Table = ({ files }: TableProps) => {
 
                 <tbody className="divide-y divide-slate-200 text-slate-900">
                     {files.length > 0 ? (
-                        files.map((item) => (
+                        files.map((item, index) => (
                             <tr
                                 key={item.fileNo}
                                 className="border-b hover:bg-gray-50"
                             >
+                                <td className="p-3">{ index + 1 }</td>
                                 <td className="p-3">{item.fileNo}</td>
                                 <td className="p-3">{item.fileName}</td>
                                 <td className="p-3">
-                                    {item.categoryName} /
+                                    {item.categoryCode} /
                                     {item.subName} /
                                     {item.cabinetNo} /
                                     {item.levelDesc}

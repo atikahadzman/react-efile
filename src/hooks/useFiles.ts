@@ -21,6 +21,7 @@ export const useFiles = () => {
             setError(null);
 
             const response = await getFiles(page, 10);
+            console.log("response: ", JSON.stringify(response.pagination));
 
             setFiles(response.data);
             setPagination(response.pagination);

@@ -6,6 +6,7 @@ export interface Transaction {
     cabinetid : number;
     levelid : number;
     fileId: number;
+    fileNo: string;
     fileName: string;
     fileDateTaken?: string | null;
     fileDateReturn?: string | null;
