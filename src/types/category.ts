@@ -5,3 +5,4 @@ export interface Category {
 }
 
 export type CategoryResponse = Category[];
+export type CategoryInput = Omit<Category, "categoryId">;

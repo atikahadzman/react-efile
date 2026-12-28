@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { 
     getCategory, 
-    updateCategory, 
+    getCategoryById,
+    editCategoryById, 
     deleteCategory 
 } from "../services/category";
 import type { Category } from "../types/category";
@@ -31,6 +32,26 @@ export default function useCategory() {
         }
     };
 
+    // get category by id record
+    const fetchCategoryById = async (categoryId: number) => {
+        try {
+            setLoading(true);
+            setError(null);
+
+            const data = await getCategoryById(categoryId);
+            setCategory(data);
+        } catch (err: any) {
+            console.error("Category error:", err);
+
+            setError(
+                err.response?.data?.detail || "Failed to fetch this category"
+            );
+
+        } finally {
+            setLoading(false);
+        }
+    };
+
     // update category record
     const updateCategoryById = async (
         categoryId: number,
@@ -40,7 +61,7 @@ export default function useCategory() {
             setLoading(true);
             setError(null);
             
-            const updateResult = await updateCategory(categoryId, data);
+            const updateResult = await editCategoryById(categoryId, data);
 
             // refresh category after successful update
             if (updateResult) {
@@ -99,6 +120,7 @@ export default function useCategory() {
         loading,
         error,
         refetch: fetchCategory,
+        fetchCategoryById,
         updateCategoryById,
         deleteCategoryById
     };

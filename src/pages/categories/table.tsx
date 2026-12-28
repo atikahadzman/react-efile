@@ -1,133 +1,67 @@
-import { useState } from "react";
-
-import type { Category as CategoryType } from "../../types/category";
-
-import {
-    HiOutlineTrash,
-    HiOutlinePencilAlt
-} from "react-icons/hi";
-
-import useCategory from "../../hooks/useCategory";
-import { handleDelete } from "../../utils/handleDelete";
+import type { Category } from "../../types/category";
+import { HiOutlinePencilAlt, HiOutlineTrash } from "react-icons/hi";
 
 interface TableProps {
-    data: CategoryType[];
+    moduleName: string;
+    data: Category[];
+    onEdit: (category: Category) => void;
+    onDelete: (categoryId: number) => void;
 }
 
-const Table = ({ data }: TableProps) => {
-    const [selectedcategoryId, setSelectedcategoryId] = useState(0);
-    const [selectedCategoryRecord, setSelectedCategoryRecord] =
-        useState<CategoryType | null>(null);
-    const [showModal, setShowModal] = useState(false);
-    const [successMessage, setSuccess] = useState("");
-    const [errorMessage, setError] = useState("");
+const tableColumn = ["Number", "Code", "Title", "Action"];
 
-    const {
-        refetch,
-        deleteCategoryById,
-    } = useCategory();
-
-    const onDeleteCategory = async (categoryId: number) => {
-        setSuccess("");
-        setError("");
-
-        await handleDelete({
-            id: categoryId,
-            moduleName: "category",
-
-            deleteFunction: deleteCategoryById,
-
-            setSuccess,
-            setError,
-
-            refetch,
-
-            setSelectedId: setSelectedcategoryId,
-            resetId: 0,
-        });
-    };
-
-
+function Table({ moduleName, data, onDelete, onEdit }: TableProps) {
     return (
         <div className="overflow-x-auto font-poppins">
-            {successMessage && (
-                <div className="mb-4 rounded-lg bg-green-100 p-3 text-green-700">
-                    {successMessage}
-                </div>
-            )}
-
-            {errorMessage && (
-                <div className="mb-4 rounded-lg bg-red-100 p-3 text-red-700">
-                    {errorMessage}
-                </div>
-            )}
-
-            <table className="w-full text-center text-md font-poppins">
+            <table className="w-full text-center">
                 <thead className="bg-slate-50 uppercase text-slate-700">
                     <tr>
-                        <th className="px-3 py-2">Number</th>
-                        <th className="px-3 py-2">Code</th>
-                        <th className="px-3 py-2">Title</th>
-                        <th className="px-6 py-5 text-left">Action</th>
+                        {tableColumn.map((column) => (
+                            <th key={column} className="px-3 py-3">{column}</th>
+                        ))}
                     </tr>
                 </thead>
 
                 <tbody className="divide-y divide-slate-200 text-slate-900">
-                    {data.length > 0 ? (
-                        data.map((item) => (
-                            <tr
-                                key={item.categoryId}
-                                className="border-b hover:bg-gray-50"
-                            >
-                                <td className="px-3 py-2">
-                                    {item.categoryId}
-                                </td>
-                                <td className="px-3 py-2">
-                                    {item.categoryCode}
-                                </td>
-                                <td className="px-3 py-2">
-                                    {item.categoryName}
-                                </td>
-                                <td className="px-6 py-5">
-                                    <div className="flex items-center gap-4">
-                                        <button
-                                            type="button"
-                                            className="text-gray-600 transition-colors hover:text-gray-300"
-                                            aria-label="Edit"
-                                            onClick={() => {
-                                                setSelectedcategoryId(item.categoryId);
-                                                setSelectedCategoryRecord(item);
-                                                setShowModal(true);
-                                            }}
-                                        >
-                                            <HiOutlinePencilAlt size={20} />
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className="text-gray-600 transition-colors hover:text-red-500"
-                                            aria-label="Delete"
-                                            onClick={() => onDeleteCategory(item.categoryId)}
-                                        >
-                                            <HiOutlineTrash size={20} />
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                        ))
-                    ) : (
+                    {data.length === 0 && (
                         <tr>
-                            <td
-                                colSpan={4}
-                                className="p-6 text-center text-gray-400"
-                            >
-                                No category found
+                            <td colSpan={tableColumn.length} className="p-6 text-gray-400">
+                                No {moduleName.toLowerCase()} found
                             </td>
                         </tr>
                     )}
+
+                    {data.map((category) => (
+                        <tr key={category.categoryId} className="hover:bg-gray-50">
+                            <td className="px-3 py-2">{category.categoryId}</td>
+                            <td className="px-3 py-2">{category.categoryCode}</td>
+                            <td className="px-3 py-2">{category.categoryName}</td>
+                            <td className="px-3 py-5">
+                                <div className="flex justify-center gap-4">
+                                    <button
+                                        type="button"
+                                        aria-label="Edit"
+                                        className="text-gray-600 hover:text-blue-600"
+                                        onClick={() => onEdit(category)}
+                                    >
+                                        <HiOutlinePencilAlt size={20} />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        aria-label="Delete"
+                                        className="text-gray-600 hover:text-red-500"
+                                        onClick={() => onDelete(category.categoryId)}
+                                    >
+                                        <HiOutlineTrash size={20} />
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    ))}
                 </tbody>
             </table>
         </div>
     );
-};
+}
 
 export default Table;
