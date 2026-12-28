@@ -2,6 +2,63 @@
 
 <img width="873" height="751" alt="react-efile" src="https://github.com/user-attachments/assets/39eeb397-6158-414e-a43e-1f7174b8a756" />
 
+react-efile/
+├── node_modules/
+├── public/
+├── src/
+│   ├── api/						# sets up the HTTP client once
+|   |   └── axios.ts
+│   ├── assets/
+|   |   └── some images          
+│   ├── component/
+|   |   ├── alert/
+|   |   ├── forms/
+|   |   ├── table/
+|   |   ├── pagination.tsx
+|   |   └── protectedRoute.tsx
+│   ├── hooks/       				# manages data for components     
+│   │   ├── useAuth.ts
+│   │   ├── useCategory.ts
+│   │   ├── useFiles.ts
+│   │   └── useTokenExpiry.ts
+│   ├── layout               
+│   │   ├── footer.tsx
+│   │   ├── layout.tsx
+│   │   ├── navbar.tsx
+│   │   └── sidebar.tsx
+│   ├── pages/                      # displays data and handles clicks
+│   │   ├── categories/
+│   │   |     ├── index.tsx
+│   │   |     └── table.tsx
+│   │   ├── dashboard/
+│   │   |     ├── index.tsx
+│   │   |     └── table.tsx
+│   │   ├── error/
+│   │   |     └── notfound.tsx
+│   │   ├── files/
+│   │   |     ├── index.tsx
+│   │   |     └── table.tsx
+│   │   ├── login/
+│   │   |     ├── index.tsx
+│   │   |     └── Login.css
+│   ├── services/   				# one function per backend endpoint         
+│   │   ├── auth.ts
+│   │   ├── category.tsx
+│   │   ├── files.ts
+│   │   └── transaction.tsx
+│   ├── types/         
+│   │   ├── auth.ts
+│   │   ├── category.ts
+│   │   ├── files.ts
+│   │   └── transaction.ts
+│   └── utils/                 
+│       ├── auth.ts
+│       └── handleDelete.ts
+├── App.css
+├── App.tsx
+├── index.css  
+└── main.tsx
+
 
 # react-router-dom library
 
