@@ -42,12 +42,12 @@ export default function useSubCategory() {
     };
 
     // get sub category by id record
-    const fetchSubCategoryById = async (categoryId: number) => {
+    const fetchSubCategoryById = async (subid: number) => {
         try {
             setLoading(true);
             setError(null);
 
-            const result = await getSubCategoryById(categoryId);
+            const result = await getSubCategoryById(subid);
             setSubCategory(result.data);
         } catch (err: any) {
             console.error("Sub category error:", err);
@@ -93,14 +93,14 @@ export default function useSubCategory() {
 
     // update sub category record
     const updateSubCategoryById = async (
-        categoryId: number,
+        subid: number,
         data: Partial<SubCategory>
     ): Promise<boolean> => {
         try {
             setLoading(true);
             setError(null);
             
-            const updateResult = await editSubCategoryById(categoryId, data);
+            const updateResult = await editSubCategoryById(subid, data);
 
             // refresh sub category after successful update
             if (updateResult) {
@@ -124,13 +124,13 @@ export default function useSubCategory() {
 
     // delete category record
     const deleteSubCategoryById = async (
-        categoryId: number,
+        subid: number,
     ) => {
         try {
             setLoading(true);
             setError(null);
             
-            await deleteSubCategory(categoryId);
+            await deleteSubCategory(subid);
 
             // refresh category after successful deletion
             await fetchSubCategory();

@@ -1,27 +1,33 @@
 import { useEffect, useState } from "react";
+import type { Transaction } from "../types/transaction";
+import type { PaginationResponse } from "../types/pagination";
 import { 
     getTransactions, 
     updateTransaction, 
     deleteTransaction 
 } from "../services/transaction";
-import type { Transaction } from "../types/transaction";
 
 export default function useTransactions() {
 
     const [transactions, setTransactions] = useState<Transaction[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
+    const [pagination, setPagination] =
+        useState<PaginationResponse | null>(null);
 
     // get all transaction record
-    const fetchTransactions = async () => {
+    const fetchTransactions = async (page: number = 1) => {
         try {
             setLoading(true);
             setError(null);
 
-            const data = await getTransactions();
+            const pageNumber = Number.isFinite(page) && page > 0
+                ? Math.floor(page)
+                : 1;
 
-            setTransactions(data);
-
+            const response = await getTransactions(pageNumber, 10);
+            setTransactions(response.data);
+            setPagination(response.pagination);
         } catch (err: any) {
             console.error("Transaction error:", err);
 
@@ -99,6 +105,7 @@ export default function useTransactions() {
 
     return {
         transactions,
+        pagination,
         loading,
         error,
         refetch: fetchTransactions,
