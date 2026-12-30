@@ -37,6 +37,12 @@ const navItems: NavItem[] = [
         to: "/category",
         label: "Categories",
         icon: <HiViewGrid size={20} />,
+    },
+    {
+        id: "sub-category",
+        to: "/sub-category",
+        label: "Sub categories",
+        icon: <HiViewGrid size={20} />,
     }
 ];
 

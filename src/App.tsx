@@ -6,6 +6,7 @@ import Dashboard from "./pages/dashboard";
 import Files from "./pages/files";
 import NotFound from "./pages/error/notfound.tsx";
 import Category from "./pages/categories";
+import SubCategory from "./pages/sub-category";
 import './App.css'
 import { useTokenExpiry } from "./hooks/useTokenExpiry";
 
@@ -29,6 +30,10 @@ function App() {
                 <Route
                     path="/category"
                     element={<Category />}
+                />
+                <Route
+                    path="/sub-category"
+                    element={<SubCategory />}
                 />
             </Route>
             {/* Catch-all route for undefined paths */}
