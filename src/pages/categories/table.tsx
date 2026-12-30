@@ -1,5 +1,6 @@
 import type { Category } from "../../types/category";
 import { HiOutlinePencilAlt, HiOutlineTrash } from "react-icons/hi";
+import TableHead from "../../component/table/TableColumn";
 
 interface TableProps {
     moduleName: string;
@@ -14,13 +15,7 @@ function Table({ moduleName, data, onDelete, onEdit }: TableProps) {
     return (
         <div className="overflow-x-auto font-poppins">
             <table className="w-full text-center">
-                <thead className="bg-slate-50 uppercase text-slate-700">
-                    <tr>
-                        {tableColumn.map((column) => (
-                            <th key={column} className="px-3 py-3">{column}</th>
-                        ))}
-                    </tr>
-                </thead>
+                <TableHead tableColumn={tableColumn}/>
 
                 <tbody className="divide-y divide-slate-200 text-slate-900">
                     {data.length === 0 && (
