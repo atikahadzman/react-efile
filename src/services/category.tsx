@@ -39,7 +39,7 @@ export const createCategory = async (
 ): Promise<Category> => {
     try {
         const response = await api.post<Category>(
-            `${import.meta.env.VITE_BASE_URL}/category`,
+            `${import.meta.env.VITE_BASE_URL}/category/`,
             data,
             {
                 headers: {

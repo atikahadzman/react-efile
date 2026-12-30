@@ -3,7 +3,8 @@ import {
     getCategory, 
     getCategoryById,
     editCategoryById, 
-    deleteCategory 
+    deleteCategory,
+    createCategory
 } from "../services/category";
 import type { Category } from "../types/category";
 
@@ -46,6 +47,36 @@ export default function useCategory() {
             setError(
                 err.response?.data?.detail || "Failed to fetch this category"
             );
+
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    // add category record
+    const addCategory = async (
+        data: Partial<Category>
+    ): Promise<boolean> => {
+        try {
+            setLoading(true);
+            setError(null);
+            
+            const updateResult = await createCategory(data);
+
+            // refresh category after successful update
+            if (updateResult) {
+                await fetchCategory();
+            }
+            
+            return true;
+        } catch (err: any) {
+            console.error("Category error:", err);
+
+            setError(
+                err.response?.data?.detail || "Failed to add category"
+            );
+
+            return false;
 
         } finally {
             setLoading(false);
@@ -121,6 +152,7 @@ export default function useCategory() {
         error,
         refetch: fetchCategory,
         fetchCategoryById,
+        addCategory,
         updateCategoryById,
         deleteCategoryById
     };
