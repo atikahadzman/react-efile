@@ -22,3 +22,5 @@ export interface FilesResponse {
     data: Files[];
     pagination: PaginationResponse;
 }
+
+export type FileInput = Omit<File, "fileId">;
