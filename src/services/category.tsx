@@ -4,10 +4,17 @@ import type { Category, CategoryResponse } from "../types/category";
 
 const token = getToken();
 
-export const getCategory = async (): Promise<CategoryResponse> => {
+export const getCategory = async (
+        page: number, 
+        pageSize: number
+): Promise<CategoryResponse> => {
     const response = await api.get<CategoryResponse>(
         import.meta.env.VITE_BASE_URL + "/category",
         {
+            params: {
+                page: page,
+                page_size: pageSize
+            },
             headers: {
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${token}`,

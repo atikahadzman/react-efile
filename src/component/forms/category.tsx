@@ -1,10 +1,9 @@
 
 import { useState, type FormEvent } from "react";
 import type { Category, CategoryInput} from "../../types/category";
-import AlertMessage from "../../component/alert/alertMessage";
 
 interface FormProps {
-    category: Category  | null;
+    data: Category  | null;
     errorMessage: string;
     modalTitle?: string;
     onSave: (data: CategoryInput) => Promise<void>;
@@ -16,18 +15,16 @@ const inputClass =
 
 
 export default function CategoryForm({
-    category,
+    data,
     onSave,
     onClose,
     modalTitle,
 }: FormProps) {
     const [form, setForm] = useState<CategoryInput>({
-        categoryCode: category?.categoryCode ?? "",
-        categoryName: category?.categoryName ?? "",
+        categoryCode: data?.categoryCode ?? "",
+        categoryName: data?.categoryName ?? "",
     });
     const [saving, setSaving] = useState(false);
-    const [successMessage, setSuccess] = useState("");
-    const [errorMessage, setError] = useState("");
 
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
@@ -58,9 +55,6 @@ export default function CategoryForm({
                         &times;
                     </button>
                 </div>
-
-                <AlertMessage type="success" message={successMessage} />
-                <AlertMessage type="error" message={errorMessage} />
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <label className="block text-sm font-medium text-gray-700">

@@ -5,13 +5,14 @@ import TableHead from "../../component/table/TableColumn";
 interface TableProps {
     moduleName: string;
     data: Category[];
+    startIndex: number;
     onEdit: (category: Category) => void;
     onDelete: (categoryId: number) => void;
 }
 
 const tableColumn = ["Number", "Code", "Title", "Action"];
 
-function Table({ moduleName, data, onDelete, onEdit }: TableProps) {
+function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
     return (
         <div className="overflow-x-auto font-poppins">
             <table className="w-full text-center">
@@ -26,9 +27,9 @@ function Table({ moduleName, data, onDelete, onEdit }: TableProps) {
                         </tr>
                     )}
 
-                    {data.map((category) => (
+                    {data.map((category, index) => (
                         <tr key={category.categoryId} className="hover:bg-gray-50">
-                            <td className="px-3 py-2">{category.categoryId}</td>
+                            <td className="px-3 py-2">{ startIndex + index + 1}</td>
                             <td className="px-3 py-2">{category.categoryCode}</td>
                             <td className="px-3 py-2">{category.categoryName}</td>
                             <td className="px-3 py-5">

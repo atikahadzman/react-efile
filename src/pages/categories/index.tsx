@@ -1,22 +1,18 @@
-import { useState } from "react";
 import type { Category, CategoryInput } from "../../types/category";
-import { handleDelete } from "../../utils/handleDelete";
-import { handleEdit } from "../../utils/handleEdit";
 import useCategory from "../../hooks/useCategory";
+import useCrudActions from "../../hooks/useCrudAction";
 import Table from "./table";
 import AlertMessage from "../../component/alert/alertMessage";
 import TitleSection from "../../component/table/titleSection";
 import Form from "../../component/forms/category";
+import Pagination from "../../component/pagination";
 
 const moduleName = "Category";
 
 function Categories() {
-    const [successMessage, setSuccess] = useState("");
-    const [errorMessage, setError] = useState("");
-    const [editingCategory, setEditingCategory] = useState<Category | null>(null);
-    const [isAdding, setIsAdding] = useState(false);
     const { 
         category, 
+        pagination,
         loading, 
         error, 
         refetch, 
@@ -25,68 +21,24 @@ function Categories() {
         deleteCategoryById 
     } = useCategory();
 
-    const openAdd = () => {
-        setSuccess("");
-        setError("");
-        setEditingCategory(null);
-        setIsAdding(true);
-    };
-
-    const closeForm = () => {
-        setIsAdding(false);
-        setEditingCategory(null);
-        setError("");
-    };
-
-    const onDelete = async (categoryId: number) => {
-        setSuccess("");
-        setError("");
-
-        await handleDelete({
-            id: categoryId,
-            moduleName: moduleName,
-            deleteFunction: deleteCategoryById,
-            setSuccess,
-            setError,
-            refetch,
-            setSelectedId: () => {},
-            resetId: 0,
-        });
-    };
-
-    const onEdit = (category: Category) => {
-        setSuccess("");
-        setError("");
-        setEditingCategory(category);
-    };
-    
-    const onSave = async (data: CategoryInput) => {
-        setSuccess("");
-        setError("");
-
-        if (editingCategory) {
-            await handleEdit({
-                id: editingCategory.categoryId,
-                data,
-                moduleName,
-                editFunction: updateCategoryById,
-                setSuccess,
-                setError,
-                refetch,
-            });
-            setEditingCategory(null);
-            return;
-        }
-
-        if (!(await addCategory(data))) {
-            setError("Failed to add category.");
-            return; // keep the form open
-        }
-
-        setSuccess("Category successfully added.");
-        setIsAdding(false);
-        await refetch();
-    };
+    const {
+        successMessage, 
+        errorMessage, 
+        editingItem, 
+        isFormOpen,
+        openAdd, 
+        closeForm, 
+        onEdit, 
+        onDelete, 
+        onSave,
+    } = useCrudActions<Category, CategoryInput>({
+            moduleName,
+            getId: (item) => item.categoryId,
+            add: addCategory,
+            update: updateCategoryById,
+            remove: deleteCategoryById,
+            reload: () => refetch(pagination?.current_page ?? 1),
+    });
 
     if (loading) return <div className="p-6">Loading {moduleName.toLowerCase()} list...</div>;
     if (error) return <p>{error}</p>;
@@ -105,18 +57,24 @@ function Categories() {
                 <Table
                     moduleName={moduleName}
                     data={category}
+                    startIndex={pagination ? (pagination.current_page - 1) * pagination.page_size : 0}
                     onDelete={onDelete}
                     onEdit={onEdit}
                 />
 
-                {(isAdding || editingCategory) && (
+                <Pagination
+                    pagination={pagination}
+                    refetch={refetch}
+                />
+
+                {isFormOpen && (
                     <Form
-                        key={editingCategory?.categoryId ?? "new"}
-                        category={editingCategory}
+                        key={editingItem?.categoryId ?? "new"}
+                        data={editingItem}
                         errorMessage={errorMessage}
+                        modalTitle={editingItem ? `Edit ${moduleName}` : `Add ${moduleName}`}
                         onSave={onSave}
                         onClose={closeForm}
-                        modalTitle={editingCategory ? "Edit Category" : "Add Category"}
                     />
                 )}
             </section>

@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import type { Category } from "../types/category";
+import type { PaginationResponse } from "../types/pagination";
 import { 
     getCategory, 
     getCategoryById,
@@ -6,28 +8,40 @@ import {
     deleteCategory,
     createCategory
 } from "../services/category";
-import type { Category } from "../types/category";
 
 export default function useCategory() {
     const [category, setCategory] = useState<Category[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
-
+    const [pagination, setPagination] =
+        useState<PaginationResponse | null>(null);
+        
     // get all category record
-    const fetchCategory = async () => {
+    const fetchCategory = async (page: number = 1) => {
         try {
             setLoading(true);
             setError(null);
 
-            const data = await getCategory();
-            setCategory(data);
+            const pageNumber = Number.isFinite(page) && page > 0
+                ? Math.floor(page)
+                : 1;
+
+            const response = await getCategory(pageNumber, 10);
+            setCategory(response.data);
+            setPagination(response.pagination);
         } catch (err: any) {
             console.error("Category error:", err);
 
-            setError(
-                err.response?.data?.detail || "Failed to fetch category"
-            );
-
+            const detail = err.response?.data?.detail;
+            if (Array.isArray(detail)) {
+                setError(
+                    detail.map((item: any) => item.msg).join(", ")
+                );
+            } else if (typeof detail === "string") {
+                setError(detail);
+            } else {
+                setError("Failed to fetch category");
+            }
         } finally {
             setLoading(false);
         }
@@ -39,8 +53,8 @@ export default function useCategory() {
             setLoading(true);
             setError(null);
 
-            const data = await getCategoryById(categoryId);
-            setCategory(data);
+            const response = await getCategoryById(categoryId);
+            setCategory(response.data);
         } catch (err: any) {
             console.error("Category error:", err);
 
@@ -148,6 +162,7 @@ export default function useCategory() {
 
     return {
         category,
+        pagination,
         loading,
         error,
         refetch: fetchCategory,
