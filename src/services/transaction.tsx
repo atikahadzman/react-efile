@@ -4,10 +4,17 @@ import type { Transaction, TransactionResponse } from "../types/transaction";
 
 const token = getToken();
 
-export const getTransactions = async (): Promise<TransactionResponse> => {
+export const getTransactions = async (
+    page: number, 
+    pageSize: number
+): Promise<TransactionResponse> => {
     const response = await api.get<TransactionResponse>(
         import.meta.env.VITE_BASE_URL + "/transaction",
         {
+            params: {
+                page: page,
+                page_size: pageSize
+            },
             headers: {
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${token}`,
