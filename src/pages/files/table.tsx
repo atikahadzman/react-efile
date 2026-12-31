@@ -28,7 +28,7 @@ function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
                         </tr>
                     )}
                 
-                    {data.length > 0 ? (
+                    {data.length > 0 && (
                         data.map((item, index) => (
                             <tr
                                 key={item.fileId}
@@ -67,15 +67,6 @@ function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
                             </td>
                             </tr>
                         ))
-                    ) : (
-                        <tr>
-                            <td
-                                colSpan={6}
-                                className="p-6 text-center text-gray-400"
-                            >
-                                No files found
-                            </td>
-                        </tr>
                     )}
                 </tbody>
             </table>
