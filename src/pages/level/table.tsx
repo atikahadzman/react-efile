@@ -28,7 +28,10 @@ function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
                     )}
                 
                     {data.map((item, index) => (
-                        <tr key={item.levelid} className="hover:bg-gray-50">
+                        <tr 
+                            key={item.levelid} 
+                            className="border-b hover:bg-gray-50"
+                        >
                             <td className="px-3 py-2">{ startIndex + index + 1}</td>
                             <td className="px-3 py-2">{item.levelNo}</td>
                             <td className="px-3 py-2">{item.levelDesc}</td>

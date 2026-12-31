@@ -44,7 +44,7 @@ function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
                     {data.map((item, index) => (
                         <tr 
                             key={item.transID} 
-                            className="hover:bg-gray-50"
+                            className="border-b hover:bg-gray-50"
                             onClick={() => openPanel(item)}
                         >
                             <td className="px-3 py-2">{ startIndex + index + 1}</td>

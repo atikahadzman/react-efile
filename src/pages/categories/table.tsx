@@ -28,7 +28,10 @@ function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
                     )}
 
                     {data.map((category, index) => (
-                        <tr key={category.categoryId} className="hover:bg-gray-50">
+                        <tr 
+                            key={category.categoryId} 
+                            className="border-b hover:bg-gray-50"
+                        >
                             <td className="px-3 py-2">{ startIndex + index + 1}</td>
                             <td className="px-3 py-2">{category.categoryCode}</td>
                             <td className="px-3 py-2">{category.categoryName}</td>
