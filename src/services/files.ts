@@ -1,6 +1,6 @@
 import axios from "axios";
 import api, { getToken } from "../api/axios";
-import type { FilesResponse } from "../types/files";
+import type { FilesResponse, FileInput } from "../types/files";
 
 const token = getToken();
 
@@ -42,7 +42,7 @@ export const getFileById = async (
 };
 
 export const createFile = async (
-    data: Partial<File>
+    data: FileInput
 ): Promise<File> => {
     try {
         const response = await api.post<File>(
@@ -69,7 +69,7 @@ export const createFile = async (
 
 export const editFileById = async (
     fileId: number,
-    data: Partial<File>
+    data: FileInput
 ): Promise<File> => {
     try {
         const response = await api.put<File>(

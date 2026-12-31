@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import type { Files } from "../types/files";
+import type { Files, FileInput } from "../types/files";
 import type { PaginationResponse } from "../types/pagination";
 import { 
     getAllFiles, 
@@ -64,7 +64,7 @@ export default function useFiles () {
 
      // add file record
     const addFile = async (
-        data: Partial<File>
+        data: FileInput
     ): Promise<boolean> => {
         try {
             setLoading(true);
@@ -95,7 +95,7 @@ export default function useFiles () {
     // update file record
     const updateFileById = async (
         fileId: number,
-        data: Partial<File>
+        data: FileInput
     ): Promise<boolean> => {
         try {
             setLoading(true);

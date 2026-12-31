@@ -9,36 +9,36 @@ import Form from "../../component/forms/file";
 
 const moduleName = "Files";
 
-function Files() {
+export default function Files() {
     const {
-            files,
-            pagination,
-            loading,
-            error,
-            refetch,
-            // fetchFileById,
-            addFile,
-            updateFileById,
-            deleteFileById
-        } = useFiles();
+        files,
+        pagination,
+        loading,
+        error,
+        refetch,
+        // fetchFileById,
+        addFile,
+        updateFileById,
+        deleteFileById
+    } = useFiles();
 
     const {
-            successMessage, 
-            errorMessage, 
-            editingItem, 
-            isFormOpen,
-            openAdd, 
-            closeForm, 
-            onEdit, 
-            onDelete, 
-            onSave,
-        } = useCrudActions<File, FileInput>({
-                moduleName,
-                getId: (item: Files) => item.fileId,
-                add: addFile,
-                update: updateFileById,
-                remove: deleteFileById,
-            reload: () => refetch(pagination?.current_page ?? 1),
+        successMessage, 
+        errorMessage, 
+        editingItem, 
+        isFormOpen,
+        openAdd, 
+        closeForm, 
+        onEdit, 
+        onDelete, 
+        onSave,
+    } = useCrudActions<Files, FileInput>({
+            moduleName,
+            getId: (item: Files) => item.fileId,
+            add: addFile,
+            update: updateFileById,
+            remove: deleteFileById,
+        reload: () => refetch(pagination?.current_page ?? 1),
     });
     
     if (loading) return <div className="p-6">Loading {moduleName.toLowerCase()} list...</div>;
@@ -83,5 +83,3 @@ function Files() {
         </>
     )
 }
-
-export default Files;

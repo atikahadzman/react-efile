@@ -1,7 +1,7 @@
 import type { PaginationResponse } from "./pagination";
 
 export interface Files {
-    // fileId: number;
+    fileId: number;
     fileNo: string;
     fileName: string;
     fileDateIn: string;
