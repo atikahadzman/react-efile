@@ -43,7 +43,17 @@ function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
                                     {item.cabinetNo} /
                                     {item.levelDesc}
                                 </td>
-                                <td className="p-3">{item.fileStatus}</td>
+                                <td className="p-3">
+                                    <div className={`inline-block w-fit rounded-md px-2 py-1 text-white font-semibold whitespace-nowrap ${
+                                    item.fileStatus === "Aktif"
+                                        ? "bg-green-500"
+                                        : item.fileStatus === "Tidak aktif" || item.fileStatus === "Tidak Aktif"
+                                        ? "bg-red-500"
+                                        : "bg-gray-500"
+                                    }`}>
+                                    {item.fileStatus || "Unknown"}
+                                </div>
+                                </td>
                                 <td className="p-3">{item.fileDateIn}</td>
                                 <td className="px-3 py-5">
                                     <div className="flex justify-center gap-4">
