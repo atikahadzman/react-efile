@@ -4,10 +4,13 @@ import useTransactions from "../../hooks/useTransaction";
 import SuccessAlert from "../../component/alert/success";
 import ErrorAlert from "../../component/alert/error";
 import TransactionForm from "../../component/forms/transaction";
+import TableColumn from "../../component/table/TableColumn";
 import {
     HiOutlinePencilAlt,
     HiOutlineTrash
 } from "react-icons/hi";
+
+const tableColumn = ["File Number", "Title", "Date Taken", "Date Return", "Status", "Action"];
 
 const Table = () => {
     const [selectedTransactionId, setSelectedTransactionId] = useState(0);
@@ -74,17 +77,9 @@ const Table = () => {
             </div>
 
             <div className="overflow-x-auto">
-                <table className="w-full text-left text-md font-poppins">
-                    <thead className="bg-slate-50 uppercase text-slate-700">
-                    <tr>
-                        <th className="px-6 py-4">File Number</th>
-                        <th className="px-6 py-4">Title</th>
-                        <th className="px-6 py-4">Date Taken</th>
-                        <th className="px-6 py-4">Date Return</th>
-                        <th className="px-6 py-4">Status</th>
-                        <th className="px-6 py-4">Action</th>
-                    </tr>
-                    </thead>
+                <table className="w-full text-center font-poppins">
+                    <TableColumn tableColumn={tableColumn}/>
+                    
                     <tbody className="items-center justify-between divide-y divide-slate-200 text-slate-900 hover:text-slate-700">
                         {transactions.length > 0 ? (
                             transactions.map((item) => (

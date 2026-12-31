@@ -16,7 +16,7 @@ const tableColumn = ["Number", "File Number", "Title", "Location", "Status", "Da
 function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
     return (
         <div className="overflow-x-auto">
-            <table className="w-full text-left text-md font-poppins">
+            <table className="w-full text-center font-poppins">
                 <TableColumn tableColumn={tableColumn}/>
 
                 <tbody className="divide-y divide-slate-200 text-slate-900">
