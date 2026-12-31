@@ -1,6 +1,6 @@
 import type { Category } from "../../types/category";
 import { HiOutlinePencilAlt, HiOutlineTrash } from "react-icons/hi";
-import TableHead from "../../component/table/TableColumn";
+import TableColumn from "../../component/table/TableColumn";
 
 interface TableProps {
     moduleName: string;
@@ -16,7 +16,7 @@ function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
     return (
         <div className="overflow-x-auto font-poppins">
             <table className="w-full text-center">
-                <TableHead tableColumn={tableColumn}/>
+                <TableColumn tableColumn={tableColumn}/>
 
                 <tbody className="divide-y divide-slate-200 text-slate-900">
                     {data.length === 0 && (
@@ -37,7 +37,7 @@ function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
                                     <button
                                         type="button"
                                         aria-label="Edit"
-                                        className="text-gray-600 hover:text-blue-600"
+                                        className="text-gray-600 hover:text-red-500"
                                         onClick={() => onEdit(category)}
                                     >
                                         <HiOutlinePencilAlt size={20} />
