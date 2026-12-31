@@ -1,36 +1,40 @@
 
-import { MoreHorizontal } from "lucide-react";
+import { HiOutlinePencilAlt, HiOutlineTrash } from "react-icons/hi";
 import type { Files } from "../../types/files";
+import TableColumn from "../../component/table/TableColumn";
 
 interface TableProps {
-    files: Files[];
+    moduleName: string;
+    data: Files[];
+    startIndex: number;
+    onDelete: (fileId: number) => void;
+    onEdit: (files: Files) => void;
 }
 
-const Table = ({ files }: TableProps) => {
-    const index = 1;
+const tableColumn = ["Number", "File Number", "Title", "Location", "Status", "Date Register", "Action"];
+
+function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
     return (
         <div className="overflow-x-auto">
             <table className="w-full text-left text-md font-poppins">
-                <thead className="bg-slate-50 uppercase text-slate-700">
-                    <tr>
-                        <th className="px-6 py-4">Number</th>
-                        <th className="px-6 py-4">File Number</th>
-                        <th className="px-6 py-4">Title</th>
-                        <th className="px-6 py-4">Location</th>
-                        <th className="px-6 py-4">Status</th>
-                        <th className="px-6 py-4">Date Register</th>
-                        <th className="px-6 py-4">Action</th>
-                    </tr>
-                </thead>
+                <TableColumn tableColumn={tableColumn}/>
 
                 <tbody className="divide-y divide-slate-200 text-slate-900">
-                    {files.length > 0 ? (
-                        files.map((item, index) => (
+                    {data.length === 0 && (
+                        <tr>
+                            <td colSpan={tableColumn.length} className="p-6 text-gray-400">
+                                No {moduleName.toLowerCase()} found
+                            </td>
+                        </tr>
+                    )}
+                
+                    {data.length > 0 ? (
+                        data.map((item, index) => (
                             <tr
                                 key={item.fileNo}
                                 className="border-b hover:bg-gray-50"
                             >
-                                <td className="p-3">{ index + 1 }</td>
+                                <td className="px-3 py-2">{ startIndex + index + 1}</td>
                                 <td className="p-3">{item.fileNo}</td>
                                 <td className="p-3">{item.fileName}</td>
                                 <td className="p-3">
@@ -41,11 +45,26 @@ const Table = ({ files }: TableProps) => {
                                 </td>
                                 <td className="p-3">{item.fileStatus}</td>
                                 <td className="p-3">{item.fileDateIn}</td>
-                                <td className="px-6 py-5">
-                                    <button className="text-black hover:text-slate-700">
-                                        <MoreHorizontal size={20} />
+                                <td className="px-3 py-5">
+                                <div className="flex justify-center gap-4">
+                                    <button
+                                        type="button"
+                                        aria-label="Edit"
+                                        className="text-gray-600 hover:text-blue-600"
+                                        onClick={() => onEdit(item)}
+                                    >
+                                        <HiOutlinePencilAlt size={20} />
                                     </button>
-                                </td>
+                                    <button
+                                        type="button"
+                                        aria-label="Delete"
+                                        className="text-gray-600 hover:text-red-500"
+                                        onClick={() => onDelete(item.subid)}
+                                    >
+                                        <HiOutlineTrash size={20} />
+                                    </button>
+                                </div>
+                            </td>
                             </tr>
                         ))
                     ) : (

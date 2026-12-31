@@ -1,7 +1,7 @@
 import type { PaginationResponse } from "./pagination";
 
 export interface Files {
-    fileId: number;
+    // fileId: number;
     fileNo: string;
     fileName: string;
     fileDateIn: string;
@@ -23,4 +23,14 @@ export interface FilesResponse {
     pagination: PaginationResponse;
 }
 
-export type FileInput = Omit<File, "fileId">;
+export type FileInput = Pick<
+    Files,
+    | "fileNo"
+    | "fileName"
+    | "categoryId"
+    | "subid"
+    | "cabinetid"
+    | "levelid"
+    | "fileStatus"
+    | "fileStat"
+>;
