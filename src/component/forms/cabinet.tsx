@@ -3,6 +3,8 @@ import type { Cabinet, CabinetInput } from "../../types/cabinet";
 import AlertMessage from "../alert/alertMessage";
 import useCategory from "../../hooks/useCategory";
 import useSubCategory from "../../hooks/useSubCategory";
+import ModalHeader from "../modal/modalHeader";
+import ModalFooter from "../modal/modalFooter";
 
 interface FormProps {
     data: Cabinet | null;
@@ -11,6 +13,9 @@ interface FormProps {
     onSave: (data: CabinetInput) => Promise<void>;
     onClose: () => void;
 }
+
+const inputClass =
+    "w-full px-3 py-2 border border-[#E5E5E5] text-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500";
 
 export default function CabinetForm({
     data,
@@ -61,103 +66,99 @@ export default function CabinetForm({
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
-            <form
-                onSubmit={handleSubmit}
-                className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6"
-            >
-                <h2 className="text-lg font-semibold">
-                    {modalTitle}
-                </h2>
-
-                <AlertMessage
-                    type="error"
-                    message={errorMessage}
-                />
-
-                <label className="block text-sm">
-                    Number
-                    <input
-                        required
-                        value={cabinetNo}
-                        onChange={(e) => setCabinetNo(e.target.value)}
-                        className="mt-1 w-full rounded-lg border p-2"
+        <div
+            className="fixed inset-0 z-50 flex items-center justify-center w-full h-full overflow-y-auto overflow-x-hidden bg-black/50 p-4"
+            onClick={(e) =>
+                e.target === e.currentTarget && !saving && onClose()
+            }
+        >
+            <div className="relative w-full max-w-2xl max-h-full">
+                <div className="relative bg-white border border-gray-200 rounded-xl shadow-lg p-4 md:p-6">
+                    <ModalHeader
+                        modalTitle={modalTitle}
+                        onClose={onClose}
+                        saving={saving}
                     />
-                </label>
 
-                <label className="block text-sm">
-                    Description
-                    <input
-                        required
-                        value={cabinetDesc}
-                        onChange={(e) => setCabinetDesc(e.target.value)}
-                        className="mt-1 w-full rounded-lg border p-2"
-                    />
-                </label>
+                    <div className="py-4 md:py-6">
+                        <AlertMessage
+                            type="error"
+                            message={errorMessage}
+                        />
 
-                <label className="block text-sm">
-                    Category
-                    <select
-                        required
-                        value={categoryId}
-                        onChange={(e) =>
-                            setCategoryId(Number(e.target.value))
-                        }
-                        className="mt-1 w-full rounded-lg border p-2"
-                    >
-                        <option value="">Select category</option>
-                        {categories.map((item) => (
-                            <option
-                                key={item.categoryId}
-                                value={item.categoryId}
-                            >
-                                {item.categoryName}
-                            </option>
-                        ))}
-                    </select>
-                </label>
+                        <form onSubmit={handleSubmit} className="space-y-4">
+                            <label className="block text-sm font-medium text-gray-700">
+                                Number
+                                <input
+                                    required
+                                    value={cabinetNo}
+                                    onChange={(e) => setCabinetNo(e.target.value)}
+                                    className={`mt-1 ${inputClass}`}
+                                />
+                            </label>
 
-                <label className="block text-sm">
-                    Sub Category
-                    <select
-                        required
-                        value={subid}
-                        onChange={(e) =>
-                            setSubId(Number(e.target.value))
-                        }
-                        className="mt-1 w-full rounded-lg border p-2"
-                    >
-                        <option value="">Select sub category</option>
-                        {subcategories.map((item) => (
-                            <option
-                                key={item.subid}
-                                value={item.subid}
-                            >
-                                {item.subName}
-                            </option>
-                        ))}
-                    </select>
-                </label>
+                            <label className="block text-sm font-medium text-gray-700">
+                                Description
+                                <input
+                                    required
+                                    value={cabinetDesc}
+                                    onChange={(e) => setCabinetDesc(e.target.value)}
+                                    className={`mt-1 ${inputClass}`}
+                                />
+                            </label>
 
-                <div className="flex justify-end gap-3">
-                    <button
-                        type="button"
-                        onClick={onClose}
-                        disabled={saving}
-                        className="px-4 py-2 text-sm"
-                    >
-                        Cancel
-                    </button>
+                            <label className="block text-sm font-medium text-gray-700">
+                                Category
+                                <select
+                                    required
+                                    value={categoryId}
+                                    onChange={(e) =>
+                                        setCategoryId(Number(e.target.value))
+                                    }
+                                    className={`mt-1 ${inputClass}`}
+                                >
+                                    <option value="">Select category</option>
+                                    {categories.map((item) => (
+                                        <option
+                                            key={item.categoryId}
+                                            value={item.categoryId}
+                                        >
+                                            {item.categoryName}
+                                        </option>
+                                    ))}
+                                </select>
+                            </label>
 
-                    <button
-                        type="submit"
-                        disabled={saving}
-                        className="rounded-lg bg-blue-600 px-4 py-2 text-sm text-white"
-                    >
-                        {saving ? "Saving..." : "Submit"}
-                    </button>
+                            <label className="block text-sm font-medium text-gray-700">
+                                Sub Category
+                                <select
+                                    required
+                                    value={subid}
+                                    onChange={(e) =>
+                                        setSubId(Number(e.target.value))
+                                    }
+                                    className={`mt-1 ${inputClass}`}
+                                >
+                                    <option value="">Select sub category</option>
+                                    {subcategories.map((item) => (
+                                        <option
+                                            key={item.subid}
+                                            value={item.subid}
+                                        >
+                                            {item.subName}
+                                        </option>
+                                    ))}
+                                </select>
+                            </label>
+
+                            <ModalFooter
+                                onClose={onClose}
+                                saving={saving}
+                            />
+                        </form>
+                    </div>
                 </div>
-            </form>
+            </div>
         </div>
     );
 }

@@ -10,6 +10,9 @@ interface FormProps {
     onChange: (date: Date | null) => void;
 }
 
+const inputClass =
+    "w-full px-3 py-2 border border-[#E5E5E5] text-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500";
+
 export default function DatePickerInput({ label, value, onChange }: FormProps) {
     const dateInputRef = useRef<HTMLInputElement>(null);
     const dateFp = useRef<Instance | null>(null);
@@ -41,7 +44,7 @@ export default function DatePickerInput({ label, value, onChange }: FormProps) {
 
     return (
         <div>
-            <label className="block mb-2 text-black text-sm font-medium">
+            <label className="block text-sm font-medium text-gray-700">
                 {label}
             </label>
 
@@ -50,7 +53,7 @@ export default function DatePickerInput({ label, value, onChange }: FormProps) {
                     ref={dateInputRef}
                     type="text"
                     placeholder="mm/dd/yyyy"
-                    className="w-full pe-10 border border-[#E5E5E5] rounded-lg px-3 py-2 text-slate-700"
+                    className={`mt-1 ${inputClass}`}
                 />
 
                 <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-700">
