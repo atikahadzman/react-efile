@@ -2,12 +2,13 @@ import axios from "axios";
 import api, { getToken } from "../api/axios";
 import type { FilesResponse, FileInput } from "../types/files";
 
-const token = getToken();
 
 export const getAllFiles = async (
     page: number, 
     pageSize: number
 ): Promise<FilesResponse> => {
+    const token = getToken();
+
     const response = await axios.get<FilesResponse>(
         import.meta.env.VITE_BASE_URL + "/file",
         {
@@ -28,6 +29,8 @@ export const getAllFiles = async (
 export const getFileById = async (
     fileId: number
 ): Promise<FilesResponse> => {
+    const token = getToken();
+
     const response = await api.get<FilesResponse>(
         import.meta.env.VITE_BASE_URL + "/file/" + fileId,
         {
@@ -45,6 +48,8 @@ export const createFile = async (
     data: FileInput
 ): Promise<File> => {
     try {
+        const token = getToken();
+
         const response = await api.post<File>(
             `${import.meta.env.VITE_BASE_URL}/file/`,
             data,
@@ -72,6 +77,8 @@ export const editFileById = async (
     data: FileInput
 ): Promise<File> => {
     try {
+        const token = getToken();
+
         const response = await api.put<File>(
             `${import.meta.env.VITE_BASE_URL}/file/${fileId}`,
             data,
@@ -97,6 +104,8 @@ export const editFileById = async (
 export const deleteFile = async (
     fileId: number
 ): Promise<void> => {
+    const token = getToken();
+    
     await api.delete(
         `${import.meta.env.VITE_BASE_URL}/file/${fileId}`,
         {
