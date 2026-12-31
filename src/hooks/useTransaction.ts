@@ -3,6 +3,8 @@ import type { Transaction } from "../types/transaction";
 import type { PaginationResponse } from "../types/pagination";
 import { 
     getTransactions, 
+    getTransactionById,
+    createTransaction,
     updateTransaction, 
     deleteTransaction 
 } from "../services/transaction";
@@ -39,6 +41,54 @@ export default function useTransactions() {
             setLoading(false);
         }
     };
+
+    const fetchTransactionById = async (subid: number) => {
+        try {
+            setLoading(true);
+            setError(null);
+
+            const result = await getTransactionById(subid);
+            setTransactions(result.data);
+        } catch (err: any) {
+            console.error("Sub category error:", err);
+
+            setError(
+                err.response?.data?.detail || "Failed to fetch this sub category"
+            );
+
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const addTransaction = async (
+            data: Partial<Transaction>
+        ): Promise<boolean> => {
+            try {
+                setLoading(true);
+                setError(null);
+                
+                const updateResult = await createTransaction(data);
+    
+                // refresh category after successful update
+                if (updateResult) {
+                    await fetchTransactions();
+                }
+                
+                return true;
+            } catch (err: any) {
+                console.error("Sub category error:", err);
+    
+                setError(
+                    err.response?.data?.detail || "Failed to add sub category"
+                );
+    
+                return false;
+    
+            } finally {
+                setLoading(false);
+            }
+        };
 
     // update transaction record
     const updateTransactionById = async (
@@ -109,6 +159,8 @@ export default function useTransactions() {
         loading,
         error,
         refetch: fetchTransactions,
+        fetchTransactionById,
+        addTransaction,
         updateTransactionById,
         deleteTransactionById
     };

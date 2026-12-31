@@ -1,18 +1,23 @@
+
 import { useState, useEffect } from "react";
-import type { Transaction } from "../../types/transaction";
-import useTransactions from "../../hooks/useTransaction";
-import DatePickerInput from "../../component/forms/datePickerInput";
-import SuccessAlert from "../../component/alert/success";
-import ErrorAlert from "../../component/alert/error";
+import Select from "react-select";
+import type { FormEvent } from "react";
+import useStaff from "../../hooks/useStaff";
+import useFile from "../../hooks/useFiles";
 import ModalHeader from "../modal/modalHeader";
 import ModalFooter from "../modal/modalFooter";
+import DatePickerInput from "../../component/forms/datePickerInput";
 import AlertMessage from "../alert/alertMessage";
+import type {
+    Transaction,
+    TransactionInput
+} from "../../types/transaction";
 
 interface FormProps {
-    id: number;
+    data: Transaction | null;
+    errorMessage: string;
     modalTitle: string;
-    transaction: Transaction;
-
+    onSave: (data: TransactionInput) => Promise<void>;
     onClose: () => void;
 }
 
@@ -20,83 +25,73 @@ const inputClass =
     "w-full px-3 py-2 border border-[#E5E5E5] text-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500";
 
 export default function TransactionForm({
-    id,
+    data,
+    errorMessage,
+    onSave,
+    onClose,
     modalTitle,
-    transaction,
-    onClose
 }: FormProps) {
-    const [successMessage, setSuccess] = useState("");
-    const [errorMessage, setError] = useState("");
     const [saving, setSaving] = useState(false);
-    const [fileDateTaken, setFileDateTaken] = useState<Date | null>(null);
-    const [fileDateReturn, setFileDateReturn] = useState<Date | null>(null);
-    const [fileTransStatus, setFileTransStatus] = useState(transaction?.fileTransStatus || "");
+    const [staffId, setStaffId] = useState(
+        data?.staffId?.toString() ?? ""
+    );
+    const [fileId, setFileId] = useState(
+        data?.fileId?.toString() ?? ""
+    );
+    const [fileDateTaken, setFileDateTaken] = useState(
+        data?.fileDateTaken ? new Date(data.fileDateTaken) : null
+    );
+    const [fileDateReturn, setFileDateReturn] = useState(
+        data?.fileDateReturn ? new Date(data.fileDateReturn) : null
+    );
+    const [fileTransStatus, setFileTransStatus] = useState(
+        data?.fileTransStatus ?? ""
+    );
+    const { staff: staffs } = useStaff();
+    const { files: files } = useFile();
 
     useEffect(() => {
-        if (transaction?.fileTransStatus) {
-            setFileTransStatus(transaction.fileTransStatus);
+        setStaffId(data?.staffId?.toString() ?? "");
+        if (data?.fileId) {
+            setFileId(data.fileId.toString());
         }
-    }, [transaction]);
+        setFileDateTaken(
+            data?.fileDateTaken
+                ? new Date(data.fileDateTaken)
+                : null
+        );
 
-
-    useEffect(() => {
-        if (transaction) {
-            setFileDateTaken(
-                transaction.fileDateTaken
-                    ? new Date(transaction.fileDateTaken)
-                    : null
-            );
-
-            setFileDateReturn(
-                transaction.fileDateReturn
-                    ? new Date(transaction.fileDateReturn)
-                    : null
-            );
-        }
-    }, [transaction]);
-    
-    const {
-        error,
-        updateTransactionById,
-    } = useTransactions();
+        setFileDateReturn(
+            data?.fileDateReturn
+                ? new Date(data.fileDateReturn)
+                : null
+        );
+        setFileTransStatus(data?.fileTransStatus ?? "");
+    }, [data]);
 
     const formatDate = (date: Date | null) => {
-    if (!date) return null;
+        if (!date) return null;
 
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
 
-    return `${year}-${month}-${day}`;
-};
+        return `${year}-${month}-${day}`;
+    };
 
-    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setSaving(true);
+
         try {
-
-            const payload = {
-                fileDateReturn: formatDate(fileDateReturn),
+            await onSave({
+                staffId: Number(staffId),
+                fileId: Number(fileId),
                 fileDateTaken: formatDate(fileDateTaken),
-                fileTransStatus: fileTransStatus,
-            };
+                fileDateReturn: formatDate(fileDateReturn),
+                fileTransStatus,
+            });
 
-            const updateTransaction = await updateTransactionById(
-                id,
-                payload
-            );
-
-            if (updateTransaction) {
-                setSuccess("Transaction details updated successfully!");
-
-                setTimeout(() => {
-                    setSuccess("");
-                    onClose();
-                }, 10000);
-            }
-        } catch (err) {
-            console.error("Update failed:", err);
-            setError("Update transaction record failed");
         } finally {
             setSaving(false);
         }
@@ -107,9 +102,14 @@ export default function TransactionForm({
         "Belum Dipulangkan"
     ];
 
+    const fileOptions = files.map((item) => ({
+        value: String(item.fileId),
+        label: `${item.fileNo} - ${item.fileName}`,
+    }));
+
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center w-full h-full overflow-y-auto overflow-x-hidden bg-black/50 p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center w-full h-full overflow-y-auto bg-black/50 p-4"
             onClick={(e) =>
                 e.target === e.currentTarget && !saving && onClose()
             }
@@ -128,14 +128,66 @@ export default function TransactionForm({
                             message={errorMessage}
                         />
                         <form onSubmit={handleSubmit} className="space-y-4">
+                            <label className="block text-sm font-medium text-gray-700">
+                                Staff Name
+                                <select
+                                    name="staffId"
+                                    value={staffId}
+                                    onChange={(e) =>
+                                        setStaffId(e.target.value)
+                                    }
+                                    className={`mt-1 ${inputClass}`}
+                                    required
+                                >
+                                    <option value="">Select staff</option>
+                                    {staffs.map((item) => (
+                                        <option
+                                            key={item.staffId}
+                                            value={item.staffId}
+                                        >
+                                            {item.staffName}
+                                        </option>
+                                    ))}
+                                </select>
+                            </label>
+
+                            <label className="block text-sm font-medium text-gray-700">
+                                File
+                                <Select
+                                    options={fileOptions}
+                                    value={
+                                        fileOptions.find(
+                                            (option) => Number(option.value) === Number(fileId)
+                                        ) ?? null
+                                    }
+                                    onChange={(selectedOption) =>
+                                        setFileId(selectedOption?.value ?? "")
+                                    }
+                                    placeholder="Search or select file..."
+                                    isClearable
+                                    isSearchable
+                                    className={`mt-1 ${inputClass}`}
+                                    classNamePrefix="file-select"
+                                    styles={{
+                                        control: (base) => ({
+                                            ...base,
+                                            minHeight: "42px",
+                                            borderColor: "#E5E5E5",
+                                            borderRadius: "8px",
+                                            fontSize: "14px",
+                                        }),
+                                    }}
+                                />
+                            </label>
+
                             <DatePickerInput
-                                label={"Date file taken"}
+                                label="Date file taken"
                                 value={fileDateTaken}
                                 onChange={setFileDateTaken}
                             />
 
                             <DatePickerInput
-                                label={"Date file return"}
+                                label="Date file return"
                                 value={fileDateReturn}
                                 onChange={setFileDateReturn}
                             />
@@ -145,18 +197,28 @@ export default function TransactionForm({
                                 <select
                                     name="fileTransStatus"
                                     value={fileTransStatus}
-                                    onChange={(e) => setFileTransStatus(e.target.value)}
+                                    onChange={(e) =>
+                                        setFileTransStatus(e.target.value)
+                                    }
                                     className={`mt-1 ${inputClass}`}
                                     required
                                 >
-                                    <option className="bg-white text-slate-700" value="">Select status</option>
+                                    <option value="">Select status</option>
                                     {statuses.map((status) => (
-                                        <option className="bg-white text-slate-700" key={status} value={status}>
+                                        <option
+                                            key={status}
+                                            value={status}
+                                        >
                                             {status}
                                         </option>
                                     ))}
                                 </select>
                             </label>
+
+                            <ModalFooter
+                                onClose={onClose}
+                                saving={saving}
+                            />
                         </form>
                     </div>
                 </div>

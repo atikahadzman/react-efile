@@ -5,7 +5,8 @@ import {
     HiLogout,
     HiDocumentDuplicate,
     HiViewGrid,
-    HiOutlineArchive
+    HiOutlineArchive,
+    HiOutlineSwitchHorizontal
 } from "react-icons/hi";
 
 interface SidebarProps {
@@ -26,6 +27,12 @@ const navItems: NavItem[] = [
         to: "/dashboard",
         label: "Dashboard",
         icon: <HiOutlineHome size={20} />,
+    },
+    {
+        id: "transaction",
+        to: "/transaction",
+        label: "Transaction",
+        icon: <HiOutlineSwitchHorizontal size={20} />,
     },
     {
         id: "files",

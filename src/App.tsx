@@ -9,6 +9,7 @@ import Category from "./pages/categories";
 import SubCategory from "./pages/sub-category";
 import Cabinet from "./pages/cabinet";
 import Level from "./pages/level";
+import Transaction from "./pages/transaction";
 import './App.css'
 import { useTokenExpiry } from "./hooks/useTokenExpiry";
 
@@ -24,6 +25,10 @@ function App() {
                 <Route
                     path="/dashboard"
                     element={<Dashboard />}
+                />
+                <Route
+                    path="/transaction"
+                    element={<Transaction />}
                 />
                 <Route
                     path="/files"

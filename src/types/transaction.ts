@@ -25,3 +25,12 @@ export interface TransactionResponse {
     data: Transaction[];
     pagination: PaginationResponse;
 }
+
+export type TransactionInput = Pick<
+    Transaction,
+    | "staffId"
+    | "fileId"
+    | "fileDateTaken"
+    | "fileDateReturn"
+    | "fileTransStatus"
+>;
