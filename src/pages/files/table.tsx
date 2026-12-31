@@ -31,7 +31,7 @@ function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
                     {data.length > 0 ? (
                         data.map((item, index) => (
                             <tr
-                                key={item.fileNo}
+                                key={item.fileId}
                                 className="border-b hover:bg-gray-50"
                             >
                                 <td className="px-3 py-2">{ startIndex + index + 1}</td>
