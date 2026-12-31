@@ -10,7 +10,7 @@ import {
 } from "../services/level";
 
 export default function useLevel() {
-    const [Level, setLevel] = useState<Level[]>([]);
+    const [level, setLevel] = useState<Level[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const [pagination, setPagination] =
@@ -155,7 +155,7 @@ export default function useLevel() {
     }, []);
 
     return {
-        Level,
+        level,
         pagination,
         loading,
         error,
