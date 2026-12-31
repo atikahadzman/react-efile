@@ -47,7 +47,7 @@ function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
                                         type="button"
                                         aria-label="Delete"
                                         className="text-gray-600 hover:text-red-500"
-                                        onClick={() => onDelete(item.subid)}
+                                        onClick={() => onDelete(item.cabinetid)}
                                     >
                                         <HiOutlineTrash size={20} />
                                     </button>
