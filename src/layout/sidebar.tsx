@@ -5,6 +5,7 @@ import {
     HiLogout,
     HiDocumentDuplicate,
     HiViewGrid,
+    HiOutlineArchive
 } from "react-icons/hi";
 
 interface SidebarProps {
@@ -43,6 +44,12 @@ const navItems: NavItem[] = [
         to: "/sub-category",
         label: "Sub categories",
         icon: <HiViewGrid size={20} />,
+    },
+    {
+        id: "cabinet",
+        to: "/cabinet",
+        label: "Cabinet",
+        icon: <HiOutlineArchive size={20} />,
     }
 ];
 

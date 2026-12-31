@@ -16,4 +16,10 @@ export interface CabinetResponse {
     pagination: PaginationResponse;
 }
 
-export type CabinetInput = Omit<Cabinet, "cabinetid">;
+export type CabinetInput = Pick<
+    Cabinet,
+    | "cabinetNo"
+    | "cabinetDesc"
+    | "subid"
+    | "categoryId"
+>;
