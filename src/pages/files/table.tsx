@@ -11,7 +11,7 @@ interface TableProps {
     onEdit: (files: Files) => void;
 }
 
-const tableColumn = ["Number", "File Number", "Title", "Location", "Status", "Date Register", "Action"];
+const tableColumn = ["Number", "File Number", "Title", "Location", "Aktif/Tidak aktif", "Status", "Date Register", "Action"];
 
 function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
     return (
@@ -38,21 +38,32 @@ function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
                                 <td className="p-3">{item.fileNo}</td>
                                 <td className="p-3">{item.fileName}</td>
                                 <td className="p-3">
-                                    {item.categoryCode} /
-                                    {item.subName} /
-                                    {item.cabinetNo} /
-                                    {item.levelDesc}
+                                    {item?.categoryCode} /
+                                    {item?.subName} /
+                                    {item?.cabinetNo} /
+                                    {item?.levelDesc}
                                 </td>
                                 <td className="p-3">
                                     <div className={`inline-block w-fit rounded-md px-2 py-1 text-white font-semibold whitespace-nowrap ${
-                                    item.fileStatus === "Aktif"
-                                        ? "bg-green-500"
-                                        : item.fileStatus === "Tidak aktif" || item.fileStatus === "Tidak Aktif"
-                                        ? "bg-red-500"
-                                        : "bg-gray-500"
-                                    }`}>
-                                    {item.fileStatus || "Unknown"}
-                                </div>
+                                        item.fileStatus === "Aktif"
+                                            ? "bg-green-500"
+                                            : item.fileStatus === "Tidak aktif" || item.fileStatus === "Tidak Aktif"
+                                            ? "bg-red-500"
+                                            : "bg-gray-500"
+                                        }`}>
+                                        {item.fileStatus || "Unknown"}
+                                    </div>
+                                </td>
+                                <td className="p-3">
+                                    <div className={`inline-block w-fit rounded-md px-2 py-1 text-white font-semibold whitespace-nowrap ${
+                                        item.fileStat === "Buka"
+                                            ? "bg-green-500"
+                                            : item.fileStat === "Tutup"
+                                            ? "bg-red-500"
+                                            : "bg-gray-500"
+                                        }`}>
+                                        {item.fileStat || "Unknown"}
+                                    </div>
                                 </td>
                                 <td className="p-3">{item.fileDateIn}</td>
                                 <td className="px-3 py-5">
