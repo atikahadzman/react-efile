@@ -50,6 +50,12 @@ const navItems: NavItem[] = [
         to: "/cabinet",
         label: "Cabinet",
         icon: <HiOutlineArchive size={20} />,
+    },
+    {
+        id: "level",
+        to: "/level",
+        label: "Level",
+        icon: <HiOutlineArchive size={20} />,
     }
 ];
 

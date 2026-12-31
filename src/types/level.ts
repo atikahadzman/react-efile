@@ -18,4 +18,11 @@ export interface LevelResponse {
     pagination: PaginationResponse;
 }
 
-export type levelInput = Omit<Level, "levelid">;
+export type LevelInput = Pick<
+    Level,
+    | "levelNo"
+    | "levelDesc"
+    | "cabinetid"
+    | "subid"
+    | "categoryId"
+>;

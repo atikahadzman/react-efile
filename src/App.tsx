@@ -8,6 +8,7 @@ import NotFound from "./pages/error/notfound.tsx";
 import Category from "./pages/categories";
 import SubCategory from "./pages/sub-category";
 import Cabinet from "./pages/cabinet";
+import Level from "./pages/level";
 import './App.css'
 import { useTokenExpiry } from "./hooks/useTokenExpiry";
 
@@ -39,6 +40,10 @@ function App() {
                 <Route
                     path="/cabinet"
                     element={<Cabinet />}
+                />
+                <Route
+                    path="/level"
+                    element={<Level />}
                 />
             </Route>
             {/* Catch-all route for undefined paths */}
