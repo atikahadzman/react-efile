@@ -46,25 +46,25 @@ function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
                                 <td className="p-3">{item.fileStatus}</td>
                                 <td className="p-3">{item.fileDateIn}</td>
                                 <td className="px-3 py-5">
-                                <div className="flex justify-center gap-4">
-                                    <button
-                                        type="button"
-                                        aria-label="Edit"
-                                        className="text-gray-600 hover:text-blue-600"
-                                        onClick={() => onEdit(item)}
-                                    >
-                                        <HiOutlinePencilAlt size={20} />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        aria-label="Delete"
-                                        className="text-gray-600 hover:text-red-500"
-                                        onClick={() => onDelete(item.subid)}
-                                    >
-                                        <HiOutlineTrash size={20} />
-                                    </button>
-                                </div>
-                            </td>
+                                    <div className="flex justify-center gap-4">
+                                        <button
+                                            type="button"
+                                            aria-label="Edit"
+                                            className="text-gray-600 hover:text-blue-600"
+                                            onClick={() => onEdit(item)}
+                                        >
+                                            <HiOutlinePencilAlt size={20} />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            aria-label="Delete"
+                                            className="text-gray-600 hover:text-red-500"
+                                            onClick={() => onDelete(item.subid)}
+                                        >
+                                            <HiOutlineTrash size={20} />
+                                        </button>
+                                    </div>
+                                </td>
                             </tr>
                         ))
                     )}
