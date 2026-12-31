@@ -9,7 +9,7 @@ import Pagination from "../../component/pagination";
 
 const moduleName = "Cabinet";
 
-function Cabinet() {
+export default function Cabinet() {
     const { 
         cabinet, 
         pagination,
@@ -81,5 +81,3 @@ function Cabinet() {
         </>
     );
 }
-
-export default Cabinet;
