@@ -1,7 +1,8 @@
-
+import { useState } from "react";
 import { HiOutlinePencilAlt, HiOutlineTrash } from "react-icons/hi";
 import type { Transaction } from "../../types/transaction";
 import TableColumn from "../../component/table/TableColumn";
+import Panel from "../../component/panel";
 
 interface TableProps {
     moduleName: string;
@@ -14,6 +15,18 @@ interface TableProps {
 const tableColumn = ["Number", "File title/Number", "Staff Name", "Date Taken", "Date Return", "Status", "Action"];
 
 function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
+    // panel section
+    const [selectedRow, setSelectedRow] = useState(null);
+    const [isPanelOpen, setIsPanelOpen] = useState(false);
+    const openPanel = (row: any) => {
+        console.log("Selected row:", row);
+        setSelectedRow(row);
+        setIsPanelOpen(true);
+    };
+    const closePanel = () => {
+        setIsPanelOpen(false);
+    };
+
     return (
         <div className="overflow-x-auto">
             <table className="w-full text-center font-poppins">
@@ -29,7 +42,11 @@ function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
                     )}
                 
                     {data.map((item, index) => (
-                        <tr key={item.transID} className="hover:bg-gray-50">
+                        <tr 
+                            key={item.transID} 
+                            className="hover:bg-gray-50"
+                            onClick={() => openPanel(item)}
+                        >
                             <td className="px-3 py-2">{ startIndex + index + 1}</td>
                             <td className="p-3">{item.fileName} ({item.fileNo})</td>
                             <td className="p-3">{item.staffName}</td>
@@ -70,6 +87,12 @@ function Table({ moduleName, data, startIndex, onDelete, onEdit }: TableProps) {
                     ))}
                 </tbody>
             </table>
+
+            <Panel
+                data={selectedRow}
+                isOpen={isPanelOpen}
+                onClose={closePanel}
+            />
         </div>
     );
 };
