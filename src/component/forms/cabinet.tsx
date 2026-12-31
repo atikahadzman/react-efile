@@ -45,6 +45,10 @@ export default function CabinetForm({
                 (item: { subid: number; }) => item.subid === Number(subid)
             );
 
+            if (!selectedCategory || !selectedSubCategory) {
+                throw new Error("Please select all required fields.");
+            }
+
             await onSave({
                 cabinetNo,
                 cabinetDesc,
